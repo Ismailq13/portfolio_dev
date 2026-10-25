@@ -12,6 +12,7 @@ export function tidakDitemukan(req, res) {
 // eslint-disable-next-line no-unused-vars
 export function tanganiError(err, req, res, next) {
   const status = err.status ?? 500;
+  res.set("Cache-Control", "no-store"); // jawaban error jangan disimpan browser
   if (status >= 500) {
     console.error(err); // detail lengkap hanya di terminal server
   }

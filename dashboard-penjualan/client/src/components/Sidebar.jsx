@@ -3,6 +3,8 @@
 
 const MENU = [
   { label: "Ringkasan", href: "#ringkasan" },
+  { label: "Tren", href: "#tren" },
+  { label: "Per kelompok", href: "#kelompok" },
   { label: "Produk teratas", href: "#produk" },
 ];
 

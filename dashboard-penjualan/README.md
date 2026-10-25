@@ -8,6 +8,12 @@ tren bulanan, kategori, wilayah, dan produk teratas.
 **Data:** [Superstore Dataset](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final),
 9.994 baris pesanan tahun 2014–2017.
 
+## Temuan dari data
+
+- Tables, Bookcases, dan Supplies merugi; Tables paling besar ruginya.
+- Penjualan naik setiap tahun dan memuncak di September, November, dan Desember.
+- Wilayah Central menghasilkan laba paling kecil dari 4 wilayah.
+
 ## Menjalankan di komputer sendiri
 
 1. Buat database: `CREATE DATABASE dashboard_penjualan;`
@@ -26,5 +32,5 @@ tren bulanan, kategori, wilayah, dan produk teratas.
 - [x] Fase 1: data masuk ke PostgreSQL
 - [x] Fase 2: backend API (Express, arsitektur berlapis, 7 endpoint)
 - [x] Fase 3: frontend React + Vite + Tailwind (kartu KPI, tabel produk, loading dan error)
-- [ ] Fase 4: grafik dan filter
+- [x] Fase 4: grafik (Recharts) dan filter tanggal/wilayah/kategori yang tersimpan di URL
 - [ ] Fase 5: deploy

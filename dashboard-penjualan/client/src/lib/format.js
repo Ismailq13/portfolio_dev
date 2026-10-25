@@ -27,3 +27,28 @@ export const formatAngka = (n) => angka.format(n);
 // 12.47 -> "12,5%"
 export const formatPersen = (n) =>
   `${n.toLocaleString("id-ID", { maximumFractionDigits: 1 })}%`;
+
+// 2017-01-31 -> 31 jan 2017
+// T00:00:00 tanpa z membuat tanggal dibaca sebagai waktu lokal, jadi tinggal mundur sehari
+const tanggal = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+});
+export const formatTanggal = (teks) =>
+  tanggal.format(new Date(`${teks}T00:00:00`));
+
+// kalimat singkat yang menjelaskan filter aktif, untuk subjudul halaman
+export function teksFilter(filter) {
+  let periode = "Seluruh periode, Jan 2014 sampai Des 2017";
+  if (filter.dari && filter.sampai) {
+    periode = `${formatTanggal(filter.dari)}`;
+  } else if (filter.sampai) {
+    periode = `Sampai ${formatTanggal(filter.sampai)}`;
+  }
+
+  const bagian = [periode];
+  if (filter.wilayah) bagian.push(`wiayah ${filter.wilayah}`);
+  if (filter.kategiri) bagian.push(`kategori  ${filter.kategori}`);
+  return bagian.join(" · ");
+}

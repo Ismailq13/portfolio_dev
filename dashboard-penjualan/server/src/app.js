@@ -21,6 +21,13 @@ app.get("/api/health", async (req, res) => {
   res.json({ status: "ok" });
 });
 
+// cache browser boleh menyimpan jawaban api selama 300dtk
+// kombinasi filter yg sama tdk perlu dihitung ulang oleh db
+app.use("/api", (req, res, next) => {
+  res.set("Cache-Control", "public, max-age=33");
+  next();
+});
+
 // Semua endpoint dashboard diawali /api
 app.use("/api", dashboardRouter);
 
